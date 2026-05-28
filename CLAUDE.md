@@ -2,7 +2,7 @@
 
 ## Companion repos
 - .NET API: https://github.com/SonuKanna7789/SuryaView.API
-- Live API: https://YOUR-RENDER-URL.onrender.com/api/v1
+- Live API: https://suryaview-api-1.onrender.com/api/v1
 
 ## What this is
 Free Android APK for Tier-2 Telangana homeowners to:
@@ -19,7 +19,7 @@ Free Android APK for Tier-2 Telangana homeowners to:
 - Connects to .NET 10 REST API + SignalR chat
 
 ## API base URL
-const String baseUrl = 'https://YOUR-RENDER-URL.onrender.com/api/v1';
+const String baseUrl = 'https://suryaview-api-1.onrender.com/api/v1';
 
 ## Key screens
 - SplashScreen

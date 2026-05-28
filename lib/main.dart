@@ -3,6 +3,16 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'core/api_service.dart';
+import 'screens/splash_screen.dart';
+import 'screens/auth/login_screen.dart';
+import 'screens/auth/register_screen.dart';
+import 'screens/home/home_screen.dart';
+import 'screens/scan/roof_scan_screen.dart';
+import 'screens/scan/estimate_screen.dart';
+import 'screens/installers/installers_screen.dart';
+import 'screens/installers/installer_detail_screen.dart';
+import 'screens/leads/my_leads_screen.dart';
 
 void main() {
   runApp(const SuryaViewApp());
@@ -16,11 +26,23 @@ class SuryaViewApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'SuryaView',
+      navigatorKey: ApiService.navigatorKey,
       theme: ThemeData(
         scaffoldBackgroundColor: AppColors.navy,
         fontFamily: 'Roboto',
       ),
-      home: const WelcomeScreen(),
+      initialRoute: '/',
+      routes: {
+        '/': (_) => const SplashScreen(),
+        '/login': (_) => const LoginScreen(),
+        '/register': (_) => const RegisterScreen(),
+        '/home': (_) => const HomeScreen(),
+        '/scan': (_) => const RoofScanScreen(),
+        '/scan/result': (_) => const EstimateScreen(),
+        '/installers': (_) => const InstallersScreen(),
+        '/installer-detail': (_) => const InstallerDetailScreen(),
+        '/leads': (_) => const MyLeadsScreen(),
+      },
     );
   }
 }
@@ -378,9 +400,9 @@ class EstimateResultScreen extends StatelessWidget {
       margin: const EdgeInsets.only(right: 10, bottom: 10),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
       decoration: BoxDecoration(
-        color: AppColors.yellow.withOpacity(0.14),
+        color: AppColors.yellow.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: AppColors.yellow.withOpacity(0.45)),
+        border: Border.all(color: AppColors.yellow.withValues(alpha: 0.45)),
       ),
       child: Text(
         text,
@@ -414,7 +436,7 @@ class EstimateResultScreen extends StatelessWidget {
             height: 54,
             width: 54,
             decoration: BoxDecoration(
-              color: AppColors.yellow.withOpacity(0.16),
+              color: AppColors.yellow.withValues(alpha: 0.16),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Icon(icon, color: AppColors.yellow, size: 28),
@@ -790,7 +812,7 @@ class InstallerComparisonScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            Divider(color: Colors.white.withOpacity(0.08)),
+            Divider(color: Colors.white.withValues(alpha: 0.08)),
             const SizedBox(height: 14),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
