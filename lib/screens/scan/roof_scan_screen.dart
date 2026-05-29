@@ -293,6 +293,7 @@ class _RoofScanScreenState extends State<RoofScanScreen> {
           'scanId': scanId,
           'estimate': estimate,
           'aiImageUrl': aiImageUrl,
+          'localPhotoPath': _photo!.path,
         },
       );
     } catch (e) {

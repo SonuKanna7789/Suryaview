@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 
 // ── Colour tokens ─────────────────────────────────────────────────────────────
@@ -72,8 +73,9 @@ class EstimateScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final args =
         ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-    final estimate   = args['estimate']  as Map<String, dynamic>;
-    final aiImageUrl = args['aiImageUrl'] as String?;
+    final estimate        = args['estimate']        as Map<String, dynamic>;
+    final aiImageUrl      = args['aiImageUrl']      as String?;
+    final localPhotoPath  = args['localPhotoPath']  as String?;
 
     // Top-level fields
     final panelCount   = estimate['panelCount']        as int;
@@ -96,7 +98,7 @@ class EstimateScreen extends StatelessWidget {
                 style: TextStyle(
                     color: _C.textPrim, fontWeight: FontWeight.bold)),
             flexibleSpace: FlexibleSpaceBar(
-              background: _HeroImage(url: aiImageUrl),
+              background: _HeroImage(url: aiImageUrl, localPath: localPhotoPath),
             ),
           ),
 
@@ -151,21 +153,20 @@ class EstimateScreen extends StatelessWidget {
 
 class _HeroImage extends StatelessWidget {
   final String? url;
-  const _HeroImage({this.url});
+  final String? localPath;
+  const _HeroImage({this.url, this.localPath});
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // Image or gradient placeholder
-        url != null
-            ? Image.network(
-                url!,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => _placeholder(),
-              )
-            : _placeholder(),
+        // AI image → local uploaded photo → gradient placeholder
+        if (url != null)
+          Image.network(url!, fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => _localOrPlaceholder())
+        else
+          _localOrPlaceholder(),
 
         // Bottom gradient so text/stats are readable
         const DecoratedBox(
@@ -191,7 +192,9 @@ class _HeroImage extends StatelessWidget {
               Text(
                 url != null
                     ? 'AI-generated visualisation'
-                    : 'Rooftop solar estimate',
+                    : localPath != null
+                        ? 'Your uploaded rooftop'
+                        : 'Rooftop solar estimate',
                 style: TextStyle(
                     color: Colors.white.withOpacity(0.7), fontSize: 12),
               ),
@@ -202,7 +205,15 @@ class _HeroImage extends StatelessWidget {
     );
   }
 
-  Widget _placeholder() {
+  Widget _localOrPlaceholder() {
+    if (localPath != null) {
+      return Image.file(File(localPath!), fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => _gradient());
+    }
+    return _gradient();
+  }
+
+  Widget _gradient() {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -212,8 +223,7 @@ class _HeroImage extends StatelessWidget {
         ),
       ),
       child: const Center(
-        child: Icon(Icons.wb_sunny_rounded,
-            color: _C.saffron, size: 72),
+        child: Icon(Icons.wb_sunny_rounded, color: _C.saffron, size: 72),
       ),
     );
   }
